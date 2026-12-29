@@ -1,0 +1,14 @@
+__pycache__/
+*.pdf
+*.zip
+*.csv
+*.parquet
+inputs/*
+!inputs/SOURCES.tsv
+improved/inputs/*
+!improved/inputs/SOURCES.tsv
+postings/
+skills/
+truth.json
+improved/out/fake-run/
+.DS_Store

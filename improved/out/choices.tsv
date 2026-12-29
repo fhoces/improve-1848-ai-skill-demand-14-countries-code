@@ -1,0 +1,13 @@
+choice	default	alternative in settings	place in the paper
+what is matched	the vendor's skill tags of each posting, by exact skill name (case and spaces ignored)	none built: a free-text search of the posting text	Annex C (page 52): "The list of AI skills from Lightcast data"; Table A A.2 (page 48); page 17 speaks of "the text of the posting"
+rule	at least 2 different generic or at least 1 specific skill	min_generic, min_specific	page 17; Annex C (page 52); notes to Figures 3.1 and 3.2
+a skill name repeated in one posting	counts once	none	not stated
+a name listed twice in Table A C.1 (Soft Computing, two clusters, generic both times)	one category per name; the code stops if a repeated name had two categories	none	Annex Table A C.1 (pages 52 and 53)
+denominator	all postings of the country and year	with_skill: postings with at least one skill	note to Figure 3.1 (page 20)
+share of a year	pooled ratio over the year	mean_of_months	note to Figure 3.1 (page 20); the word "average" in the note to Figure 3.2 (page 21)
+window	1 January 2019 to 31 October 2022; year of the posting date	years, last_day	page 15
+repeated posting ids	count once, number printed	stop	Box 2.1 (page 16): the vendor removes duplicates before delivery
+postings with no valid date	dropped and counted	none	not stated
+skill rows of postings not kept	dropped and counted	none	not stated
+country	one country per postings folder	country_col, country_value	page 15 (two databases, 14 countries)
+column names	ID, POSTED, SKILLS_NAME (placeholders)	posting_cols, skill_cols	not stated

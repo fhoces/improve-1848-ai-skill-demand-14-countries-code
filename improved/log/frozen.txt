@@ -1,0 +1,60 @@
+Frozen note, study 1848: "Emerging trends in AI skill demand across 14 OECD countries" (Borgonovi, Calvino, Criscuolo, Nania,
+Nitschke, O'Kane, Samek, Seitz; OECD Artificial Intelligence Papers No. 2, October 2023). Route 3 (key data private, method
+described in detail): our code, tested on made-up files only.
+Written before any code was run. Clock (date, pasted as it printed): Mon Dec 28 15:55:09 PST 2026
+
+MAIN NUMBER
+- In 2022, 0.84 percent of US online job postings asked for AI skills. Printed in the text on page 20 ("In 2022, the United
+  States was the country with the highest share of postings demanding AI skills (0.84%)") and drawn in Figure 3.2 (page 21);
+  also page 8 (executive summary) and page 19 (range "0.14% in Belgium to 0.84% in the United States").
+- Runner-up of the same chain: the US share in 2019, 0.69 percent (page 19).
+- Match rule, for a future run on the vendor's data (not possible here): within 4 percent and the same direction; the number has
+  two digits, so it must also round to 0.84 (0.835 to 0.845). 2019: rounds to 0.69.
+
+INPUTS
+- The paper's PDF, the OECD's file
+  https://www.oecd.org/content/dam/oecd/en/publications/reports/2023/10/emerging-trends-in-ai-skill-demand-across-14-oecd-countries_faabbb45/7c691b9a-en.pdf
+  (copy saved by the census project in December 2026 through a browser; PDF modified 2025-05-13), sha256
+  77039b2ce531b6234881fe79417a5be76550c6146c0e34f5dd2de278b2d24c04. Annex Table A C.1 (pages 52 to 55): 210 Lightcast skill
+  names, each with an AI skill cluster and a category, generic or specific. The code reads the table from this file; it is
+  never typed into the code.
+- The vendor's US postings (Lightcast, "December 2022" delivery, English-speaking countries database, 1 January 2019 to
+  31 October 2022). Sold by the vendor; not obtained. Expected layout (the paper names no columns): a postings file with a
+  posting id and a posting date, and skill rows (posting id, skill name) in a second file, as in the builds of rows 349 and
+  1248 of the census. Column names are settings.
+
+RULE (pages 17 and 52; notes to Figures 3.1 and 3.2)
+- A posting is AI-related if its skills include at least two generic or at least one specific skill of Table A C.1.
+- Share for a country and year = AI-related postings / all postings of that country in that year, times 100.
+
+CHOICES THE PAPER LEAVES OPEN (option chosen, why)
+1. What is matched. Chosen: the vendor's skill tags of each posting, matched by exact skill name (case and spaces ignored).
+   Why: Annex C says "The list of AI skills from Lightcast data is shown below" and the names are taxonomy names (for example
+   "AIOps (Artificial Intelligence For IT Operations)"); Table A A.2 says US skills are extracted by the vendor from the text.
+   Page 17 says "the text of the posting contained a list of pre-identified AI keywords"; a free-text search is not built.
+2. "Two generic": two different generic skill names in one posting. A skill tag repeated in one posting counts once.
+3. Denominator: all postings of the country and year, with or without skills (Figure 3.1 note: "relative to all vacancies
+   advertised in the same country in a specific year"). Switch: postings with at least one skill.
+4. Year share: pooled ratio over the year (Figure 3.1 note). Switch: mean of monthly shares (the word "average" in the note to
+   Figure 3.2, "highest average share ... in 2022").
+5. Years: year of the posting date, 2019 to 2022; postings after 31 October 2022 are dropped (page 15, "between January 1st
+   2019 and (including) October 31st 2022"). A posting with no valid date is dropped and counted.
+6. Duplicates: the vendor removes them before delivery (Box 2.1, Annex A). Our code: a repeated posting id counts once and the
+   number is printed. Switch: stop.
+7. Skill rows whose posting id is not among the kept postings are dropped and counted.
+8. Country: one country per postings folder; an optional country column and value in the settings.
+9. Annex names never seen in the delivered skill names are listed (a check of the taxonomy version), not an error.
+
+TESTS THAT MUST FAIL (planted errors, on made-up files whose true counts are known by construction)
+- one generic skill enough; generic and specific swapped; denominator = postings with a skill; postings of November and
+  December 2022 kept; a repeated posting id counted twice; a substring match of skill names (for example "Artificial
+  Intelligence" found inside "Applications Of Artificial Intelligence" as a second generic skill).
+- The table read must give 210 rows, every category generic or specific, every cluster one of the seven named on page 24.
+
+WHAT I HAD SEEN BEFORE WRITING THIS
+- The printed 0.84 and 0.69, the rule, Annex C (pages 52 to 55, read by word positions: 210 rows, no wrapped names), the notes
+  to Figures 3.1 and 3.2. No result of ours exists: the vendor's data are not available, so the main number is not computed.
+
+Added Mon Dec 28 15:55:35 PST 2026: correction of a page number above. The seven clusters are named on page 26, not page 24. Nothing else changed.
+
+Added Mon Dec 28 16:00:16 PST 2026: the substring example under TESTS above does not work as written ("Applications Of Artificial Intelligence" is itself on the list). The planted substring error is tested with made-up skill names that are not on the list but contain a generic name (for example "<generic name> Ethics"). The test was written after this note and before any run on real data (none is possible).

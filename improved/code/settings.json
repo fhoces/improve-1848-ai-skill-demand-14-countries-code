@@ -1,0 +1,31 @@
+{
+  "_about": "Every open choice of the build, with its place in the paper (OECD Artificial Intelligence Papers No. 2, October 2023). Edit here, never in the code. Pages are the PDF's pages.",
+
+  "paper_pdf": "paper.pdf",
+  "_paper_pdf": "The OECD's PDF of the paper; Annex Table A C.1 (pages 52 to 55) is read from it.",
+  "postings_dir": "postings",
+  "skills_dir": "skills",
+  "file_sep": "\t",
+  "posting_cols": {"job_id": "ID", "date": "POSTED"},
+  "skill_cols": {"job_id": "ID", "skill": "SKILLS_NAME"},
+  "_cols": "The paper names no columns. These are placeholders in the vendor's style; set those of your delivery.",
+  "country_col": null,
+  "country_value": "United States",
+  "_country": "One country per postings folder by default. If the folder holds several countries, name the column and the value.",
+  "chunk_rows": 2000000,
+
+  "match": "exact",
+  "_match": "Annex C, page 52: the list is of Lightcast skill names. exact = same name, case and spaces ignored. 'substring' exists only as a planted error for the tests.",
+  "min_generic": 2,
+  "min_specific": 1,
+  "_rule": "Page 17 and page 52: 'at least two generic or one specific skill'. Two different generic names; a name repeated in one posting counts once.",
+  "denominator": "all_postings",
+  "_denominator": "Note to Figure 3.1 (page 20): 'relative to all vacancies advertised in the same country in a specific year'. Alternative 'with_skill': postings with at least one skill row.",
+  "year_share": "pooled",
+  "_year_share": "pooled = AI postings of the year / all postings of the year (note to Figure 3.1). Alternative 'mean_of_months': the mean of the monthly shares (the word 'average' in the note to Figure 3.2, page 21).",
+  "years": [2019, 2022],
+  "last_day": "2022-10-31",
+  "_years": "Page 15: 'between January 1st 2019 and (including) October 31st 2022'. Year of the posting date.",
+  "duplicate_ids": "once",
+  "_duplicate_ids": "Box 2.1 (page 16): the vendor removes duplicates before delivery. 'once': a repeated posting id counts once and the number is printed. 'stop': stop with a message."
+}

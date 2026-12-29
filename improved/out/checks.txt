@@ -1,0 +1,24 @@
+result	check	ours	target
+passed	table A C.1: rows	210	210
+passed	table A C.1: categories generic or specific		
+passed	table A C.1: seven clusters	7	7
+passed	default settings, 2019: share in percent (ours, planted)	0.6981	0.6981
+passed	default settings, 2020: share in percent (ours, planted)	0.6512	0.6512
+passed	default settings, 2021: share in percent (ours, planted)	1.0833	1.0833
+passed	default settings, 2022: share in percent (ours, planted)	0.8823	0.8823
+passed	default settings: postings and AI postings, every year		
+passed	switch denominator=with_skill gives the planted share		
+passed	switch year_share=mean_of_months gives the planted share		
+passed	planted error caught: one generic skill enough	2022 share 2.6767	must differ from 0.8823
+passed	planted error caught: denominator = postings with a skill	2022 share 0.9797	must differ from 0.8823
+passed	planted error caught: postings of November and December 2022 kept	2022 share 5.8015	must differ from 0.8823
+passed	planted error caught: substring match of skill names	2022 share 1.1599	must differ from 0.8823
+passed	planted error caught: repeated posting id counted twice	2022 share 1.0099	must differ from 0.8823
+passed	planted error caught: generic and specific swapped	2022 share 2.2504	must differ from 0.8823
+passed	planted error caught: a name listed twice in the table counted as two generic skills	2022 share 0.9914	must differ from 0.8823
+passed	planted error caught: 31 October 2022 dropped (last day taken as exclusive)	2022 share 0.8851	must differ from 0.8823
+passed	planted error caught: a name repeated in one posting counted twice	2022 share 1.1302	must differ from 0.8823
+passed	missing inputs folder stops with a message		
+passed	wrong column name stops with a message		
+
+21 of 21 checks passed
