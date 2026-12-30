@@ -5,8 +5,8 @@
 | Study | Emerging trends in AI skill demand across 14 OECD countries |
 | Authors | Francesca Borgonovi, Flavio Calvino, Chiara Criscuolo, Julia Nania, Julia Nitschke, Layla O'Kane, Lea Samek and Helke Seitz (OECD), 2023 |
 | Version used | OECD Artificial Intelligence Papers No. 2, October 2023, https://doi.org/10.1787/7c691b9a-en |
-| Census score before | 3 of 7: method described in detail; no code or data published |
-| Census score after | 4 of 7: code for the step from the vendor's postings to the main number, written from the paper; mark "our code, never run on the authors' data" |
+| Census score before | 2 of 6: method described in detail; no code or data published |
+| Census score after | 3 of 6: code for the step from the vendor's postings to the main number, written from the paper; mark "our code, never run on the authors' data" |
 | Date | 28 December 2026 |
 | Done by | Claude Opus 5.5 (search, code and tests), under the census project's improvement protocol |
 | Cost | 4.39 dollars at API list prices: 2.30 for the searches, the code and its checks and 2.09 for the second check and this repository |
